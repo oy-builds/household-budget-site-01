@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Tangga — Household Budget for Keluarga Hartono</title>
+<meta name="description" content="A household budget site for the Hartono family: monthly income and spending, budget categories, transactions, savings goals and reports. Works offline.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/dashboard"><span class="brand-mark">Rp</span> Rumah&nbsp;Tangga</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#/dashboard" data-route="dashboard">Dashboard</a>
+      <a href="#/budgets" data-route="budgets">Budgets</a>
+      <a href="#/transactions" data-route="transactions">Transactions</a>
+      <a href="#/goals" data-route="goals">Savings goals</a>
+      <a href="#/reports" data-route="reports">Reports</a>
+      <a href="#/guide" data-route="guide">Budget guide</a>
+    </nav>
+    <div class="month-label">November 2026 · Payday 25th</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-dashboard" class="view" data-view="dashboard">
+    <h1>November budget at a glance</h1>
+    <p class="lede">Keluarga Hartono — two adults, two children, Jakarta. Income, spending and savings for the month, all in rupiah.</p>
+    <div class="cards" id="dash-cards"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Where the money went</h2>
+        <div id="dash-donut"></div>
+        <div id="dash-legend" class="legend"></div>
+      </div>
+      <div class="panel">
+        <h2>Budget watch</h2>
+        <p class="hint">Categories closest to — or over — their monthly limit.</p>
+        <ul id="dash-alerts" class="alert-list"></ul>
+        <p><a class="btn" href="#/budgets">See all budgets</a></p>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Recent transactions</h2>
+      <table class="tx-table" id="dash-recent"></table>
+      <p><a class="btn" href="#/transactions">All transactions</a></p>
+    </div>
+    <div class="panel">
+      <h2>Savings goals</h2>
+      <div id="dash-goals" class="goal-strip"></div>
+      <p><a class="btn" href="#/goals">Manage goals</a></p>
+    </div>
+  </section>
+
+  <section id="view-budgets" class="view" data-view="budgets" hidden>
+    <h1>Monthly budgets</h1>
+    <p class="lede">Set a limit for each category, then watch the bar. Tap a limit to change it — the new limit is saved on this device.</p>
+    <div class="panel">
+      <div class="budget-summary" id="budget-summary"></div>
+    </div>
+    <div class="budget-grid" id="budget-grid"></div>
+  </section>
+
+  <section id="view-transactions" class="view" data-view="transactions" hidden>
+    <h1>Transactions</h1>
+    <p class="lede">Every rupiah in and out this month. Add a transaction, filter by category, or remove a mistake.</p>
+    <div class="panel">
+      <form id="tx-form" class="tx-form">
+        <label>Date <input type="date" id="tx-date" required></label>
+        <label>Description <input type="text" id="tx-desc" placeholder="e.g. Weekly market shop" required maxlength="80"></label>
+        <label>Category
+          <select id="tx-category"></select>
+        </label>
+        <label>Amount (Rp) <input type="number" id="tx-amount" min="1000" step="500" placeholder="125000" required></label>
+        <label>Type
+          <select id="tx-kind"><option value="expense">Spending</option><option value="income">Income</option></select>
+        </label>
+        <button class="btn primary" type="submit">Add transaction</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="filter-row">
+        <label>Show
+          <select id="tx-filter"><option value="">All categories</option></select>
+        </label>
+        <label>Search <input type="search" id="tx-search" placeholder="Search description"></label>
+        <span id="tx-count" class="hint"></span>
+      </div>
+      <table class="tx-table" id="tx-table"></table>
+    </div>
+  </section>
+
+  <section id="view-goals" class="view" data-view="goals" hidden>
+    <h1>Savings goals</h1>
+    <p class="lede">Money set aside on purpose. Add to a goal whenever there is money left over, and watch the bar fill.</p>
+    <div class="goal-grid" id="goal-grid"></div>
+    <div class="panel">
+      <h2>Start a new goal</h2>
+      <form id="goal-form" class="tx-form">
+        <label>Goal name <input type="text" id="goal-name" placeholder="e.g. New fridge" required maxlength="60"></label>
+        <label>Target (Rp) <input type="number" id="goal-target" min="100000" step="50000" placeholder="5000000" required></label>
+        <label>Save by <input type="date" id="goal-date" required></label>
+        <button class="btn primary" type="submit">Add goal</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-reports" class="view" data-view="reports" hidden>
+    <h1>Reports</h1>
+    <p class="lede">Six months of income against spending, and where the biggest money goes.</p>
+    <div class="panel">
+      <h2>Income vs spending — last 6 months</h2>
+      <div id="report-bars"></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Top spending categories</h2>
+        <ol id="report-top" class="rank-list"></ol>
+      </div>
+      <div class="panel">
+        <h2>Month by month</h2>
+        <table class="tx-table" id="report-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-guide" class="view" data-view="guide" hidden>
+    <h1>The household budget guide</h1>
+    <p class="lede">Practical rules the Hartono family actually uses — written for a household, not a textbook.</p>
+    <div class="grid-2">
+      <div class="panel">
+        <h2>The 50 / 30 / 20 split</h2>
+        <p>On Rp 20,855,000 a month: about Rp 10,427,500 for needs (rent, food, transport, school), Rp 6,256,500 for wants (eating out, streaming, outings), Rp 4,171,000 for savings and extra debt payments. If needs eat more than 50%, cut wants first — never savings.</p>
+        <h2>Pay yourself first</h2>
+        <p>On payday, move the savings amount to a separate account before anything else is spent. Money left in the spending account gets spent; money moved away stays saved.</p>
+        <h2>The 24-hour rule</h2>
+        <p>Any non-essential purchase over Rp 500,000 waits a day. Most of them never happen, and the ones that do are the ones you actually wanted.</p>
+      </div>
+      <div class="panel">
+        <h2>Weekly money check — 10 minutes</h2>
+        <ol class="steps">
+          <li>Open Transactions and check the week's spending against each budget bar.</li>
+          <li>Move any leftover from a category that came in under budget to a savings goal.</li>
+          <li>Look at next week's fixed bills so nothing surprises you.</li>
+          <li>Agree the week's food shop list before going to the market.</li>
+        </ol>
+        <h2>When money runs short</h2>
+        <p>Cut in this order: eating out, subscriptions you did not use this month, new clothes, outings. Never cut: school costs, medicine, or the emergency fund contribution — even Rp 100,000 a month keeps the habit alive.</p>
+        <h2>Emergency fund target</h2>
+        <p>Three months of essential spending: about Rp 27,000,000 for this household. Keep it in a separate savings account, not the daily account.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Rumah Tangga</strong> — the Hartono family budget. All data is stored only in this browser; nothing leaves this device and the site makes no network requests.</p>
+    <p class="hint">Figures shown are the family's November 2026 budget. Amounts in Indonesian rupiah (Rp).</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
